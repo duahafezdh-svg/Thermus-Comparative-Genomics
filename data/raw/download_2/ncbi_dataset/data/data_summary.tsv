@@ -1,0 +1,3 @@
+Organism Scientific Name	Organism Common Name	Organism Qualifier	Taxonomy id	Assembly Name	Assembly Accession	Source	Annotation	Level	Contig N50	Size	Submission Date	Gene Count	BioProject	BioSample
+Thermus thermophilus HB27		strain: HB27	262724	ASM812v1	GCA_000008125.1	GenBank	Annotation submitted by Gottingen Genomics Laboratory	Complete Genome	1894877	2127482	2004-04-05	2263	PRJNA10617	SAMN02603291
+Thermus thermophilus HB27		strain: HB27	262724	ASM812v1	GCF_000008125.1	RefSeq	NCBI Prokaryotic Genome Annotation Pipeline (PGAP)	Complete Genome	1894877	2127482	2004-04-05	2290	PRJNA10617	SAMN02603291
