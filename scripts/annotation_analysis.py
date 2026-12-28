@@ -1,41 +1,55 @@
 from pathlib import Path
 import pandas as pd
+from collections import Counter
 
 BASE = Path(__file__).resolve().parents[1]
-RAW = BASE / "data" / "raw"
-OUT = BASE / "results" / "tables"
+RAW = BASE / "data/raw"
+OUT = BASE / "results/tables"
 OUT.mkdir(parents=True, exist_ok=True)
 
-datasets = {"download_1": "HB8", "download_2": "HB27"}
-results = []
+datasets = {
+    "download_1": "HB8",
+    "download_2": "HB27"
+}
+
+rows = []
 
 for folder, strain in datasets.items():
     files = list((RAW / folder).rglob("GCF_*/genomic.gff"))
 
     if len(files) != 1:
-        raise SystemExit(f"Expected one GCF GFF for {strain}")
+        raise SystemExit(f"Expected one RefSeq GFF for {strain}")
 
-    counts = {}
+    counts = Counter()
 
     with open(files[0], encoding="utf-8") as f:
         for line in f:
             if line.startswith("#") or not line.strip():
                 continue
-            fields = line.rstrip("\n").split("\t")
+            fields = line.rstrip().split("\t")
             if len(fields) == 9:
-                feature = fields[2]
-                counts[feature] = counts.get(feature, 0) + 1
+                counts[fields[2]] += 1
 
-    results.append({
+    rows.append({
         "strain": strain,
         "assembly": files[0].parent.name,
         "total_features": sum(counts.values()),
-        "genes": counts.get("gene", 0),
-        "CDS": counts.get("CDS", 0),
-        "tRNA": counts.get("tRNA", 0),
-        "rRNA": counts.get("rRNA", 0)
+        "genes": counts["gene"],
+        "CDS": counts["CDS"],
+        "pseudogenes": counts["pseudogene"],
+        "exons": counts["exon"],
+        "tRNA": counts["tRNA"],
+        "rRNA": counts["rRNA"],
+        "riboswitch": counts["riboswitch"],
+        "direct_repeat": counts["direct_repeat"],
+        "tmRNA": counts["tmRNA"],
+        "RNase_P_RNA": counts["RNase_P_RNA"],
+        "SRP_RNA": counts["SRP_RNA"]
     })
 
-df = pd.DataFrame(results)
+df = pd.DataFrame(rows)
 df.to_csv(OUT / "annotation_statistics.csv", index=False)
+
+print("\nUPDATED ANNOTATION COMPARISON")
 print(df.to_string(index=False))
+print("\nAnnotation analysis completed.")
