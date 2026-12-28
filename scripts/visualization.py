@@ -2,43 +2,35 @@ from pathlib import Path
 import pandas as pd
 import matplotlib.pyplot as plt
 
-BASE = Path(__file__).resolve().parent.parent
-TABLES = BASE / "results" / "tables"
-FIGURES = BASE / "results" / "figures"
-
+ROOT = Path(__file__).resolve().parents[1]
+TABLES = ROOT / "results" / "tables"
+FIGURES = ROOT / "results" / "figures"
 FIGURES.mkdir(parents=True, exist_ok=True)
 
-file = TABLES / "genome_statistics.csv"
+df = pd.read_csv(TABLES / "genome_statistics.csv")
 
-if not file.exists():
-    raise SystemExit("Run genome_analysis.py first.")
+required = {"strain", "genome_length_bp", "GC_content_percent"}
+missing = required - set(df.columns)
+if missing:
+    raise ValueError(f"Missing columns in genome_statistics.csv: {missing}")
 
-df = pd.read_csv(file)
+if len(df) != 2:
+    raise ValueError(f"Expected 2 reference genomes (HB8 and HB27), found {len(df)}")
 
-if df.empty:
-    raise SystemExit("No genome results available.")
+df = df.sort_values("strain")
 
-labels = [
-    Path(str(x)).name for x in df["dataset_folder"]
+plots = [
+    ("genome_length_bp", "Genome size (bp)", "Genome Size Comparison", "genome_size_comparison.png"),
+    ("GC_content_percent", "GC content (%)", "GC Content Comparison", "gc_content_comparison.png"),
 ]
 
-plt.figure(figsize=(9, 5))
-plt.bar(labels, df["genome_length_bp"])
-plt.ylabel("Genome length (bp)")
-plt.xlabel("Dataset")
-plt.title("Genome Size Comparison")
-plt.tight_layout()
-plt.savefig(FIGURES / "genome_size_comparison.png", dpi=300)
-plt.close()
+for column, ylabel, title, filename in plots:
+    plt.figure(figsize=(8, 5))
+    plt.bar(df["strain"], df[column])
+    plt.ylabel(ylabel)
+    plt.title(title)
+    plt.tight_layout()
+    plt.savefig(FIGURES / filename, dpi=300)
+    plt.close()
 
-plt.figure(figsize=(9, 5))
-plt.bar(labels, df["GC_content_percent"])
-plt.ylabel("GC Content (%)")
-plt.xlabel("Dataset")
-plt.title("GC Content Comparison")
-plt.tight_layout()
-plt.savefig(FIGURES / "gc_content_comparison.png", dpi=300)
-plt.close()
-
-print("Visualization completed.")
-print("Figures saved in:", FIGURES)
+print("Figures successfully generated.")
