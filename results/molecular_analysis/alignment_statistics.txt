@@ -1,0 +1,5 @@
+Selected ortholog pairs: 50
+Alignment length: 51159
+Identical aligned positions: 4
+Comparable positions: 50
+Identity percentage: 8.000

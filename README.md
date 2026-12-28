@@ -45,3 +45,17 @@ Run the analysis scripts in the documented order.
 
 Sequence similarity alone does not establish differences
 in experimental heat tolerance.
+
+## Molecular comparative analysis
+
+The project includes a RefSeq-based molecular comparison of
+Thermus thermophilus HB8 and HB27.
+
+Methods include reciprocal BLASTP best-hit identification,
+MAFFT protein alignment, concatenated ortholog alignment,
+and a preliminary FastTree protein tree.
+
+Results are available in `results/molecular_analysis/`.
+
+The tree contains two taxa only and should not be interpreted
+as a broad phylogenetic reconstruction.
