@@ -1,0 +1,9 @@
+dataset_folder,file,contigs,genome_length_bp,GC_content_percent
+/home/ubuntu/Thermus-Comparative-Genomics/data/raw/download_1/ncbi_dataset/data/GCA_000091545.1,GCA_000091545.1_ASM9154v1_genomic.fna,3,2116056,69.496
+/home/ubuntu/Thermus-Comparative-Genomics/data/raw/download_1/ncbi_dataset/data/GCA_000091545.1,cds_from_genomic.fna,2238,2009253,69.665
+/home/ubuntu/Thermus-Comparative-Genomics/data/raw/download_1/ncbi_dataset/data/GCF_000091545.1,GCF_000091545.1_ASM9154v1_genomic.fna,3,2116056,69.496
+/home/ubuntu/Thermus-Comparative-Genomics/data/raw/download_1/ncbi_dataset/data/GCF_000091545.1,cds_from_genomic.fna,2228,2003185,69.693
+/home/ubuntu/Thermus-Comparative-Genomics/data/raw/download_2/ncbi_dataset/data/GCA_000008125.1,GCA_000008125.1_ASM812v1_genomic.fna,2,2127482,69.407
+/home/ubuntu/Thermus-Comparative-Genomics/data/raw/download_2/ncbi_dataset/data/GCA_000008125.1,cds_from_genomic.fna,2210,2017464,69.618
+/home/ubuntu/Thermus-Comparative-Genomics/data/raw/download_2/ncbi_dataset/data/GCF_000008125.1,GCF_000008125.1_ASM812v1_genomic.fna,2,2127482,69.407
+/home/ubuntu/Thermus-Comparative-Genomics/data/raw/download_2/ncbi_dataset/data/GCF_000008125.1,cds_from_genomic.fna,2234,2017905,69.632

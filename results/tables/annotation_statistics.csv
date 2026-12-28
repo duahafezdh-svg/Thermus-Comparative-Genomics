@@ -1,0 +1,5 @@
+file,total_features,genes,CDS,tRNA,rRNA
+data/raw/download_1/ncbi_dataset/data/GCA_000091545.1/genomic.gff,4650,2291,2238,47,6
+data/raw/download_1/ncbi_dataset/data/GCF_000091545.1/genomic.gff,4649,2225,2231,48,6
+data/raw/download_2/ncbi_dataset/data/GCA_000008125.1/genomic.gff,4585,2263,2210,47,6
+data/raw/download_2/ncbi_dataset/data/GCF_000008125.1/genomic.gff,4661,2222,2239,47,6

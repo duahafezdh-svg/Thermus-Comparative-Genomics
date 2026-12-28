@@ -1,0 +1,5 @@
+dataset_folder,file,protein_count,total_amino_acids
+/home/ubuntu/Thermus-Comparative-Genomics/data/raw/download_1/ncbi_dataset/data/GCA_000091545.1,protein.faa,2238,667513
+/home/ubuntu/Thermus-Comparative-Genomics/data/raw/download_1/ncbi_dataset/data/GCF_000091545.1,protein.faa,2150,648885
+/home/ubuntu/Thermus-Comparative-Genomics/data/raw/download_2/ncbi_dataset/data/GCA_000008125.1,protein.faa,2210,670278
+/home/ubuntu/Thermus-Comparative-Genomics/data/raw/download_2/ncbi_dataset/data/GCF_000008125.1,protein.faa,2151,650898
